@@ -1,0 +1,98 @@
+/* --- Palette Variables --- */
+:root {
+    --color-bg-light: #E6EFE9;
+    --color-mint-light: #C5F4E0;
+    --color-sage-light: #C2EABA;
+    --color-sage-medium: #A7C4A0;
+    --color-slate-gray: #8F8389;
+    --color-hover-brown: #5c4033;
+}
+
+/* Fixed Admin Sidebar Component Layout */
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: var(--color-slate-gray);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 20px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.sidebar-header h2 {
+    font-family: Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 0 4px 0;
+}
+
+.user-id {
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+    color: var(--color-mint-light);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 40px;
+    flex-grow: 1;
+}
+
+.sidebar-nav a {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background-color: var(--color-mint-light);
+    color: var(--color-hover-brown);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+.btn-logout {
+    display: block;
+    text-align: center;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--color-sage-medium);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: var(--color-bg-light);
+    color: var(--color-hover-brown);
+}
+
+/* Mobile Sidebar View */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar-nav {
+        margin-top: 20px;
+    }
+}

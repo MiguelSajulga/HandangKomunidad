@@ -1,0 +1,291 @@
+/* --- Global Color Palette Variables --- */
+:root {
+    --color-bg-light: #E6EFE9;    /* Soft Ice White */
+    --color-mint-light: #C5F4E0;  /* Mint Light */
+    --color-sage-light: #C2EABA;  /* Soft Green Accent */
+    --color-sage-medium: #A7C4A0; /* Muted Sage Green */
+    --color-slate-gray: #8F8389;  /* Deep Slate Gray */
+    --color-hover-brown: #5c4033; /* Deep Brown Accent */
+}
+
+/* --- Font & Body Setup --- */
+body {
+    font-family: Helvetica, 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--color-bg-light);
+    margin: 0;
+    padding-top: 60px; /* Offset for fixed top navbar */
+}
+
+/* --- Fixed Top Desktop Navbar Styles --- */
+.user-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-slate-gray);
+    padding: 0 24px;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.user-navbar .logo {
+    font-family: Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 1px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.user-navbar .logo:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-left: 30px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.nav-menu a {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* --- Link Hover: Lighter background & dark brown font --- */
+.nav-menu a:hover {
+    background-color: var(--color-mint-light);
+    color: var(--color-hover-brown);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* --- User Profile Welcome Button --- */
+.user-welcome-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none !important;
+    background-color: rgba(255, 255, 255, 0.12);
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--color-sage-medium);
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.user-welcome-link * {
+    text-decoration: none !important;
+}
+
+.user-welcome-link:hover {
+    background-color: var(--color-mint-light);
+    border-color: var(--color-mint-light);
+}
+
+.user-welcome-link:hover .user-welcome {
+    color: var(--color-hover-brown);
+}
+
+.user-welcome {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-right: 0;
+    text-decoration: none !important;
+}
+
+.btn-auth {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--color-sage-medium);
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* --- Auth Button Hover --- */
+.btn-auth:hover {
+    background-color: var(--color-bg-light);
+    color: var(--color-hover-brown);
+}
+
+.btn-auth.btn-signup {
+    background-color: var(--color-mint-light);
+    color: var(--color-hover-brown);
+}
+
+.btn-auth.btn-signup:hover {
+    background-color: #ffffff;
+}
+
+.btn-auth.btn-logout {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.btn-auth.btn-logout:hover {
+    background-color: #fca5a5;
+    color: #7f1d1d;
+}
+
+/* --- Settings Toggle Button --- */
+.btn-settings {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-settings:hover {
+    background-color: var(--color-mint-light);
+    color: var(--color-hover-brown);
+}
+
+.settings-dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    position: absolute;
+    right: 0;
+    top: 42px;
+    background: var(--color-bg-light);
+    color: #0f172a;
+    padding: 12px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1001;
+    min-width: 150px;
+    border: 1px solid var(--color-sage-light);
+}
+
+.dropdown-content label {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--color-slate-gray);
+}
+
+.dropdown-content select, 
+.dropdown-content .btn-theme {
+    padding: 6px;
+    border-radius: 4px;
+    border: 1px solid var(--color-sage-medium);
+    background-color: #ffffff;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.dropdown-content .btn-theme:hover {
+    background-color: var(--color-mint-light);
+    color: var(--color-hover-brown);
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Mobile Viewport (Screens <= 768px) --- */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-container {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: var(--color-slate-gray);
+        padding: 20px;
+        box-sizing: border-box;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        margin-left: 0;
+        z-index: 999;
+        border-top: 1px solid var(--color-sage-medium);
+    }
+
+    .nav-container.active {
+        display: flex;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .nav-menu a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .nav-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .user-welcome-link {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    .dropdown-content {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}

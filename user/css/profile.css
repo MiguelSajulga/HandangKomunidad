@@ -1,0 +1,149 @@
+:root {
+    --color-bg-light: #E6EFE9;
+    --color-mint-light: #C5F4E0;
+    --color-sage-light: #C2EABA;
+    --color-sage-medium: #A7C4A0;
+    --color-slate-gray: #8F8389;
+    --color-hover-brown: #5c4033;
+}
+
+body {
+    background-color: var(--color-bg-light);
+}
+
+.profile-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.profile-header h1 {
+    font-family: Arial, sans-serif;
+    font-size: 2rem;
+    margin: 0 0 6px 0;
+    color: var(--text-dark);
+}
+
+.profile-header p {
+    color: var(--color-slate-gray);
+    margin: 0 0 24px 0;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.profile-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--color-sage-medium);
+}
+
+.profile-card h2 {
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+}
+
+.profile-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.profile-form label {
+    font-weight: bold;
+    font-size: 0.88rem;
+    color: var(--color-slate-gray);
+}
+
+.btn-save {
+    background-color: var(--color-sage-medium);
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-save:hover {
+    background-color: var(--color-mint-light);
+    color: var(--color-hover-brown);
+}
+
+/* MY POSTS LIST */
+.my-posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.my-post-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-bg-light);
+    padding: 12px 14px;
+    border-radius: 6px;
+}
+
+.my-post-title {
+    font-weight: bold;
+    color: var(--text-dark);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.my-post-title:hover {
+    text-decoration: underline;
+}
+
+.my-post-sub {
+    font-size: 0.8rem;
+    color: var(--color-slate-gray);
+    display: flex;
+    gap: 12px;
+}
+
+.btn-delete-post {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background-color 0.2s;
+}
+
+.btn-delete-post:hover {
+    background-color: #fca5a5;
+}
+
+.no-posts {
+    color: var(--color-slate-gray);
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}

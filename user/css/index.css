@@ -1,0 +1,294 @@
+/* --- Palette Variables --- */
+:root {
+    --color-bg-light: #E6EFE9;    /* Page Background */
+    --color-mint-light: #C5F4E0;  /* Card Accents & Highlights */
+    --color-sage-light: #C2EABA;  /* Soft Green */
+    --color-sage-medium: #A7C4A0; /* Buttons & Headers */
+    --color-slate-gray: #8F8389;  /* Hero & Footer Backgrounds */
+    --text-dark: #0f172a;
+}
+
+/* --- Base Page Setup --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Helvetica, 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--color-bg-light);
+    color: var(--text-dark);
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background-color: var(--color-slate-gray);
+    color: #ffffff;
+    padding: 60px 20px;
+    text-align: center;
+    border-bottom: 4px solid var(--color-sage-medium);
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-family: Arial, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0 0 15px 0;
+    letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+    font-family: Helvetica, 'Segoe UI', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: var(--color-bg-light);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-hero {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-hero:hover {
+    transform: translateY(-2px);
+}
+
+.btn-map {
+    background-color: var(--color-sage-medium);
+    color: #ffffff;
+}
+
+.btn-hotlines {
+    background-color: var(--color-mint-light);
+    color: var(--text-dark);
+}
+
+/* --- Section Title --- */
+.section-title {
+    font-family: Arial, sans-serif;
+    font-size: 1.75rem;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+    border-left: 5px solid var(--color-sage-medium);
+    padding-left: 12px;
+}
+
+/* --- Uniform Advisories Grid Layout --- */
+.advisories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 25px;
+}
+
+/* --- Standardized Card Size --- */
+.advisory-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--color-sage-medium);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+/* Severity Badges */
+.badge {
+    font-family: Tahoma, sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.badge-urgent {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-notice {
+    background-color: var(--color-mint-light);
+    color: #065f46;
+}
+
+.location-tag {
+    font-size: 0.85rem;
+    color: var(--color-slate-gray);
+    font-weight: 600;
+}
+
+.card-title {
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+}
+
+.card-body {
+    font-family: Helvetica, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #334155;
+    margin: 0 0 15px 0;
+}
+
+/* --- Facebook-Style 1:1 Square Image Aspect Ratio with Hover Expand Overlay --- */
+.card-attachment {
+    position: relative;
+    margin: 10px 0 15px 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--color-bg-light);
+    border: 1px solid var(--color-sage-medium);
+    cursor: pointer;
+}
+
+.advisory-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.card-attachment:hover .advisory-img {
+    transform: scale(1.03);
+}
+
+.image-overlay-hint {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.75);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.card-attachment:hover .image-overlay-hint {
+    opacity: 1;
+}
+
+.timestamp {
+    font-family: Consolas, monospace;
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: auto;
+}
+
+.no-advisories {
+    grid-column: 1 / -1;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--color-slate-gray);
+    font-weight: 600;
+    border: 2px dashed var(--color-sage-medium);
+}
+
+/* --- In-App Image Lightbox Modal --- */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: pointer;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Mobile Adaptability (<= 768px) --- */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 40px 15px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-hero {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .advisories-grid {
+        grid-template-columns: 1fr;
+    }
+}
